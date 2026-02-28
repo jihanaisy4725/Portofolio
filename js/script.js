@@ -1,3 +1,4 @@
+// TYPING EFFECT
 const typingText = document.querySelector(".typing-text span");
 const words = ["Web Developer", "Web Designer", "Student"];
 let wordIndex = 0;
@@ -23,3 +24,39 @@ function typeEffect() {
 }
 
 document.addEventListener("DOMContentLoaded", typeEffect);
+
+// CONTACT FORM ALERT
+const contactForm = document.querySelector(".contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("Pesan Anda Berhasil Dikirim");
+    contactForm.reset();
+  });
+}
+
+// GALLERY MODAL
+const modal = document.getElementById("imageModal");
+const modalImg = document.getElementById("modalImg");
+const galleryImages = document.querySelectorAll(".gallery-item img");
+const closeBtn = document.querySelector(".close");
+
+galleryImages.forEach(img => {
+  img.addEventListener("click", function () {
+    modal.style.display = "block";
+    modalImg.src = this.src;
+  });
+});
+
+if (closeBtn) {
+  closeBtn.addEventListener("click", function () {
+    modal.style.display = "none";
+  });
+}
+
+window.addEventListener("click", function (e) {
+  if (e.target === modal) {
+    modal.style.display = "none";
+  }
+});

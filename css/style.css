@@ -17,6 +17,7 @@ body {
   color: white;
 }
 
+/* HEADER */
 header {
   position: fixed;
   top: 0;
@@ -24,6 +25,7 @@ header {
   padding: 1.5rem 9%;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   background: #161616;
   z-index: 1000;
 }
@@ -32,12 +34,15 @@ header {
   font-size: 3rem;
   color: #FF1493;
   font-weight: bold;
+  text-decoration: none;
 }
 
 nav a {
   margin-left: 3rem;
   font-size: 1.8rem;
   color: white;
+  text-decoration: none;
+  transition: 0.3s;
 }
 
 nav a:hover,
@@ -45,6 +50,7 @@ nav a.active {
   color: #FF1493;
 }
 
+/* SECTION */
 section {
   min-height: 100vh;
   padding: 10rem 9%;
@@ -55,6 +61,8 @@ section {
   display: flex;
   gap: 6rem;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .home-img img {
@@ -64,22 +72,18 @@ section {
   object-fit: cover;
 }
 
-
-
-.home-content p {
-  margin-bottom: 25px;
-  line-height: 1.6;
+.home-content {
+  max-width: 600px;
 }
 
-.home-content .btn {
-  margin-top: 10px;
-  display: inline-block;
+.home-content h1 {
+  font-size: 3.2rem;
 }
-
 
 .typing-text {
-  font-size: 3rem;
+  font-size: 2.5rem;
   margin: 1rem 0;
+  color: #FF1493;
 }
 
 .cursor {
@@ -87,7 +91,32 @@ section {
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
+}
+
+.home-content p {
+  margin: 2rem 0;
+  line-height: 1.6;
+  font-size: 1.6rem;
+}
+
+/* BUTTON */
+.btn {
+  padding: 1rem 3rem;
+  border: 2px solid #FF1493;
+  color: #FF1493;
+  background: transparent;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.6rem;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #FF1493;
+  color: white;
 }
 
 /* SKILLS */
@@ -101,6 +130,11 @@ section {
   margin-bottom: 3rem;
 }
 
+.skill h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
 .skill-bar {
   width: 80%;
   height: 2rem;
@@ -111,74 +145,77 @@ section {
 .skill-progress {
   height: 100%;
   background: #FF1493;
+  border-radius: 10px;
 }
 
 /* GALLERY */
 .gallery {
-  padding: 80px 10%;
   text-align: center;
 }
 
 .gallery h1 {
-  margin-bottom: 40px;
+  font-size: 4rem;
+  margin-bottom: 4rem;
 }
 
 .gallery-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.gallery-item {
-  overflow: hidden;
-  border-radius: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
 }
 
 .gallery-item img {
   width: 100%;
-  height: 180px;
+  height: 200px;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  border-radius: 1.5rem;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 .gallery-item img:hover {
   transform: scale(1.05);
-}
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  .gallery-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 500px) {
-  .gallery-container {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-.gallery-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
-  gap: 2rem;
-}
-
-.gallery-container img {
-  width: 100%;
-  border-radius: 1.5rem;
-  transition: 0.3s;
-}
-
-.gallery-container img:hover {
-  transform: scale(1.05);
   box-shadow: 0 0 20px #FF1493;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  padding-top: 100px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+  display: block;
+  margin: auto;
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 50px;
+  right: 80px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
 }
 
 /* CONTACT */
 .contact {
   text-align: center;
+}
+
+.contact h1 {
+  font-size: 4rem;
+  margin-bottom: 3rem;
 }
 
 .contact-form {
@@ -194,13 +231,34 @@ section {
   background: #222;
   color: white;
   border: 1px solid #FF1493;
+  border-radius: 8px;
+  font-size: 1.6rem;
 }
 
-.btn {
-  padding: 1rem 3rem;
-  border: 2px solid #FF1493;
-  color: #FF1493;
-  background: transparent;
-  border-radius: 30px;
-  cursor: pointer;
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  box-shadow: 0 0 10px #FF1493;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .home {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav a {
+    margin-left: 1.5rem;
+    font-size: 1.6rem;
+  }
+
+  .home-img img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .gallery-item img {
+    height: 180px;
+  }
 }
